@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+  auditLogs    AuditLog[]
+}
+
+model SiteSettings {
+  id                      String   @id @default("singleton")
+  siteName                String   @default("CycleCare")
+  logoText                String   @default("CycleCare")
+  themeMode               String   @default("light")
+  socialLinksJson         Json     @default("{}")
+  heroTitle               String   @default("Know what’s coming. Feel in control.")
+  heroSubtitle            String   @default("Personalized cycle estimates for people who menstruate.")
+  reassuranceText         String   @default("We don’t sell your data.")
+  disclaimerText          String   @default("Estimates only, not medical advice.")
+  adsEnabled              Boolean  @default(false)
+  ga4Id                   String?
+  calculatorDefaultsJson  Json     @default("{\"cycleLength\":28,\"periodLength\":5,\"lutealLength\":14}")
+  calculatorRangesJson    Json     @default("{\"cycleMin\":20,\"cycleMax\":45,\"periodMin\":2,\"periodMax\":10,\"lutealMin\":10,\"lutealMax\":16}")
+  seoJson                 Json     @default("{}")
+  updatedAt               DateTime @updatedAt
+}
+
+model AdSlot {
+  id          String   @id @default(cuid())
+  slotKey     String   @unique
+  enabled     Boolean  @default(false)
+  providerType String  @default("custom_html")
+  configJson  Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model FAQ {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  contentMd   String
+  published   Boolean  @default(false)
+  publishedAt DateTime?
+  tags        String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String    @id @default(cuid())
+  adminId   String
+  action    String
+  entity    String
+  entityId  String
+  diffJson  Json
+  createdAt DateTime  @default(now())
+  admin     AdminUser @relation(fields: [adminId], references: [id])
+}
