@@ -1,0 +1,1 @@
+export default function Page() { return <div className='card p-6'><h1 className='text-2xl font-bold'>How it works</h1><p className='mt-2'>Enter your recent cycle data, receive estimates, and choose optional local tracking.</p></div>; }

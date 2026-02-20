@@ -1,0 +1,1 @@
+export default function Page(){return <div className='card p-6'><h1 className='text-2xl font-bold'>Privacy Policy</h1><p>By default, cycle data stays in your browser localStorage unless you opt into sharing.</p></div>}

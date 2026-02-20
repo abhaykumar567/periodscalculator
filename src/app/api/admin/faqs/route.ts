@@ -1,0 +1,2 @@
+import { NextRequest, NextResponse } from 'next/server';import { prisma } from '@/lib/db';
+export async function POST(req:NextRequest){const {items}=await req.json();await prisma.fAQ.deleteMany({});if(Array.isArray(items)&&items.length) await prisma.fAQ.createMany({data:items.map((i:any,idx:number)=>({question:i.question,answer:i.answer,order:i.order??idx}))});return NextResponse.json({ok:true});}
